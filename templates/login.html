@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Hospital Login</title>
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='images/hospital.png') }}">
+
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #00b4db, #005f87);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0;
+        }
+        .login-container {
+            background: #ffffff;
+            padding: 45px 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.25);
+            width: 380px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        .login-container:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.3);
+        }
+        .login-container h2 {
+            color: #005f87;
+            margin-bottom: 35px;
+            font-size: 26px;
+            font-weight: 600;
+        }
+        .input-group {
+            position: relative;
+            margin-bottom: 25px;
+            width: 100%;
+        }
+        .input-group input {
+            width: 100%;
+            padding: 15px 12px 15px 12px;
+            border-radius: 10px;
+            border: 1px solid #ccc;
+            outline: none;
+            font-size: 16px;
+            transition: 0.3s ease;
+            background-color: #f9f9f9;
+        }
+        .input-group input:focus {
+            border-color: #005f87;
+            background-color: #fff;
+            box-shadow: 0 0 10px rgba(0, 95, 135, 0.3);
+        }
+        .input-group label {
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: #fff;
+            padding: 0 5px;
+            color: #999;
+            font-size: 14px;
+            pointer-events: none;
+            transition: 0.3s ease;
+        }
+        .input-group input:focus + label,
+        .input-group input:not(:placeholder-shown) + label {
+            top: -10px;
+            left: 10px;
+            color: #005f87;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        button {
+            width: 100%;
+            padding: 14px;
+            margin-top: 15px;
+            background: linear-gradient(90deg, #0077b6, #00b4db);
+            color: #fff;
+            border: none;
+            border-radius: 10px;
+            font-size: 17px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        button:hover {
+            background: linear-gradient(90deg, #005f87, #00a2c2);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+        }
+        p.error {
+            color: #d00000;
+            font-size: 14px;
+            margin-top: 10px;
+            margin-bottom: 0;
+            text-align: left;
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <h2>Staff Login</h2>
+        {% if error %}
+            <p class="error">{{ error }}</p>
+        {% endif %}
+        <form method="POST">
+            <div class="input-group">
+                <input type="text" name="username" placeholder=" " required>
+                <label>Username</label>
+            </div>
+            <div class="input-group">
+                <input type="password" name="password" placeholder=" " required>
+                <label>Password</label>
+            </div>
+            <button type="submit">Login</button>
+        </form>
+    </div>
+</body>
+</html>

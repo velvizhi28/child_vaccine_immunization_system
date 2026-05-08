@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>📋 Child Records</title>
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='images/hospital.png') }}">
+
+    <style>
+        body { margin: 0; font-family: Arial, sans-serif; display: flex; background: #f4f9f9; }
+        .sidebar { width: 230px; background: #0077b6; color: white; height: 100vh; position: fixed; top: 0; left: 0; padding-top: 20px; }
+        .sidebar h2 { text-align:center; margin-bottom:20px; }
+        .sidebar a { display: block; color: white; padding: 12px 20px; text-decoration: none; margin: 5px 0; transition: 0.3s; border-radius: 5px; }
+        .sidebar a:hover { background: #0096c7; }
+        .main-content { margin-left: 230px; padding: 30px; width: 100%; }
+        h2 { color: #0077b6; text-align: center; }
+        table { width: 100%; border-collapse: collapse; background: white; border-radius: 10px; box-shadow: 0 6px 12px rgba(0,0,0,0.1); margin-top: 20px; }
+        th, td { padding: 12px; text-align: center; border-bottom: 1px solid #ddd; }
+        th { background: #0077b6; color: white; }
+        input { width: 90%; padding: 6px; border: 1px solid #bbb; border-radius: 5px; outline:none; transition:0.3s; }
+        input:focus { border-color:#0077b6; box-shadow:0 0 5px #0077b6; }
+        button { padding: 6px 12px; background: #0077b6; color: white; border: none; border-radius: 6px; cursor: pointer; transition: 0.3s; }
+        button:hover { background: #005f87; transform: translateY(-2px); }
+        a.delete { color: red; text-decoration: none; font-weight: bold; transition:0.3s; }
+        a.delete:hover { color: darkred; }
+        .back-link { display: inline-block; margin-top: 20px; color: #0077b6; font-weight: bold; text-decoration: none; transition:0.3s; }
+        .back-link:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+    <div class="sidebar">
+        <h2>🏥 Hospital</h2>
+        <a href="{{ url_for('dashboard')}}">🏠 Dashboard</a>
+        <a href="{{ url_for('child_register')}}">👶 Child Register</a>
+        <a href="{{ url_for('child_records')}}">📋 Child Records</a>
+        <a href="{{ url_for('vaccine_info')}}">💉 Add Vaccine Info</a>
+        <a href="{{ url_for('vaccine_history')}}">📜 Vaccine History</a>
+        <a href="{{ url_for('logout')}}">🚪 Logout</a>
+    </div>
+
+    <div class="main-content">
+        <h2>📋 Child Records</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Child Name</th>
+                    <th>Age</th>
+                    <th>Gender</th>
+                    <th>Parent Name</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for child in children %}
+                <tr>
+                    <form action="{{ url_for('update_child', id=child['_id']) }}" method="POST">
+                        <td><input type="text" name="child_name" value="{{ child['child_name'] }}"></td>
+                        <td><input type="number" name="age" value="{{ child['age'] }}"></td>
+                        <td><input type="text" name="gender" value="{{ child['gender'] }}"></td>
+                        <td><input type="text" name="parent_name" value="{{ child['parent_name'] }}"></td>
+                        <td>
+                            <button type="submit">Update</button>
+                            <a href="{{ url_for('delete_child', id=child['_id']) }}" class="delete" onclick="return confirm('Delete this record?')">Delete</a>
+                        </td>
+                    </form>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        <a href="{{ url_for('dashboard') }}" class="back-link">← Back to Dashboard</a>
+    </div>
+</body>
+</html>

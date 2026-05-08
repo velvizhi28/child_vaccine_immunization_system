@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>💉 Add Vaccine Info</title>
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='images/hospital.png') }}">
+    <style>
+        body { 
+            font-family: Arial, sans-serif; 
+            background: #f4f9f9; 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            height: 100vh; 
+            margin: 0;
+        }
+        .form-container { 
+            background: white; 
+            padding: 40px; 
+            border-radius: 15px; 
+            box-shadow: 0 10px 25px rgba(0,119,182,0.2); 
+            width: 420px; 
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .form-container:hover {
+            transform: translateY(-5px) scale(1.01);
+            box-shadow: 0 15px 35px rgba(0,119,182,0.25);
+        }
+        h2 { 
+            text-align: center; 
+            color: #0077b6; 
+            margin-bottom: 25px; 
+        }
+        label { 
+            display: block; 
+            margin-top: 12px; 
+            font-weight: bold; 
+            color: #004c6d; 
+        }
+        input, select { 
+            width: 100%; 
+            padding: 12px; 
+            margin-top: 6px; 
+            border-radius: 8px; 
+            border: 1px solid #bbb; 
+            font-size: 14px; 
+            transition: border 0.3s, box-shadow 0.3s;
+        }
+        input:focus, select:focus {
+            border-color: #0077b6;
+            box-shadow: 0 0 6px rgba(0,119,182,0.3);
+            outline: none;
+        }
+        button { 
+            width: 100%; 
+            padding: 14px; 
+            margin-top: 20px; 
+            background: #0077b6; 
+            color: white; 
+            border: none; 
+            border-radius: 8px; 
+            cursor: pointer; 
+            font-size: 16px; 
+            transition: transform 0.3s, background 0.3s, box-shadow 0.3s;
+        }
+        button:hover { 
+            background: #005f87; 
+            transform: translateY(-2px) scale(1.02);
+            box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+        }
+        .back-link { 
+            display: block; 
+            text-align: center; 
+            margin-top: 20px; 
+            color: #0077b6; 
+            font-weight: bold; 
+            text-decoration: none; 
+            transition: color 0.3s, text-decoration 0.3s;
+        }
+        .back-link:hover { 
+            color: #005f87; 
+            text-decoration: underline; 
+        }
+    </style>
+</head>
+<body>
+    <div class="form-container">
+        <h2>💉 Add Vaccine Info</h2>
+        <form method="POST" action="/vaccine_info">
+            <label>Child</label>
+            <select name="child_id" required>
+                <option value="">Select Child</option>
+                {% for child in children %}
+                <option value="{{ child['_id'] }}">{{ child['child_name'] }}</option>
+                {% endfor %}
+            </select>
+
+            <label>Vaccine Name</label>
+            <input type="text" name="vaccine_name" required>
+
+            <label>Date Given</label>
+            <input type="date" name="date_given" required>
+
+            <label>Next Due Date</label>
+            <input type="date" name="next_due" required>
+
+            <label>Purpose</label>
+            <input type="text" name="purpose" placeholder="Enter purpose of the medicine" required>
+
+            <button type="submit">Save Vaccine Info</button>
+        </form>
+
+        <a href="/dashboard" class="back-link">← Back to Dashboard</a>
+    </div>
+</body>
+</html>

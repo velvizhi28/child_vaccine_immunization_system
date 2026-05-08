@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Hospital Vaccine System</title>
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='images/hospital.png') }}">
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            background: #f4f9f9;
+        }
+        header {
+            background: #0077b6;
+            color: white;
+            padding: 20px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            transition: 0.3s;
+        }
+        header:hover {
+            box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+        }
+        header h1 {
+            font-size: 22px;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .logout {
+            text-decoration: none;
+            color: white;
+            background: #00b4db;
+            padding: 8px 14px;
+            border-radius: 6px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+        .logout:hover {
+            background: #0096c7;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+        main {
+            padding: 25px 30px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>🏥 Hospital Vaccine Management</h1>
+        {% if session.get('user') %}
+        <a href="{{ url_for('logout') }}" class="logout">Logout</a>
+        {% endif %}
+    </header>
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+</body>
+</html>

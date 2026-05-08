@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Vaccination Reminders</title>
+<link rel="icon" type="image/png" href="{{ url_for('static', filename='images/hospital.png') }}">
+<style>
+body { font-family: Arial, sans-serif; background: #f4f9f9; display: flex; flex-direction: column; align-items: center; padding: 40px; margin: 0; }
+h2 { color:#0077b6; text-align:center; margin-bottom:30px; }
+.slider-container { width: 80%; max-width: 650px; overflow: hidden; position: relative; }
+.slider { display: flex; transition: transform 0.5s ease-in-out; }
+.card { min-width: 100%; background: white; border-radius: 12px; padding: 25px; margin-right: 10px; box-shadow: 0 8px 16px rgba(0,119,182,0.1); text-align: center; transition: transform 0.3s, box-shadow 0.3s; }
+.card:hover { transform: translateY(-5px) scale(1.02); box-shadow: 0 12px 25px rgba(0,119,182,0.2); }
+.card h3 { color:#0077b6; margin-bottom:10px; }
+.card p { margin:6px 0; font-size:14px; }
+.btn { padding:10px 16px; background-color:#0077b6; color:white; border:none; border-radius:8px; cursor:pointer; text-decoration:none; transition: 0.3s; display:inline-block; margin-top:12px; }
+.btn:hover { background-color:#005f87; transform: translateY(-2px) scale(1.03); box-shadow: 0 6px 15px rgba(0,0,0,0.2); }
+.slider-controls { margin-top:20px; display:flex; justify-content:center; gap:15px; }
+.slider-controls button { padding:10px 16px; border:none; background-color:#00b894; color:white; border-radius:8px; cursor:pointer; font-weight:bold; transition:0.3s; }
+.slider-controls button:hover { background-color:#009973; transform: translateY(-2px) scale(1.05); box-shadow:0 5px 15px rgba(0,0,0,0.2); }
+.back-link { margin-top:25px; text-decoration:none; color:#0077b6; font-weight:bold; transition:0.3s; }
+.back-link:hover { text-decoration:underline; color:#005f87; }
+.timer-section { margin-top: 25px; background: white; padding: 20px 30px; border-radius: 12px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); text-align:center; width: 80%; max-width: 400px; }
+.timer-section h4 { color:#0077b6; margin-bottom:15px; }
+.timer-input { padding:10px; border:1px solid #ccc; border-radius:8px; width:150px; margin-bottom:10px; text-align:center; }
+.timer-display { font-size:18px; color:#0077b6; margin-top:10px; font-weight:bold; }
+</style>
+</head>
+<body>
+<h2>📅 Vaccination Reminders (Next 2 Days)</h2>
+<div class="slider-container">
+    <div class="slider" id="slider">
+        {% for record in records %}
+        <div class="card">
+            <h3>{{ record['child_info'][0]['child_name'] if record['child_info'] else 'N/A' }}</h3>
+            <p><strong>Vaccine:</strong> {{ record['vaccine_name'] }}</p>
+            <p><strong>Next Due:</strong> {{ record['next_due'] }}</p>
+            <p><strong>Parent:</strong> {{ record['child_info'][0]['parent_name'] if record['child_info'] else 'N/A' }}</p>
+            <p><strong>Phone:</strong> {{ record['child_info'][0]['phone'] if record['child_info'] else 'N/A' }}</p>
+            <a href="{{ url_for('call_reminder', vaccine_id=record['_id']) }}" class="btn">Call Reminder</a>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+<div class="slider-controls">
+    <button onclick="prevSlide()">← Prev</button>
+    <button onclick="nextSlide()">Next →</button>
+</div>
+<a href="{{ url_for('call_all_reminders') }}" class="btn" style="margin-top:20px;">Call All Reminders</a>
+<a href="{{ url_for('dashboard') }}" class="back-link">← Back to Dashboard</a>
+<div class="timer-section">
+    <h4>🕒 Schedule Automatic Calls</h4>
+    <input type="time" id="callTime" class="timer-input">
+    <button class="btn" onclick="setCallTimer()">Set Timer</button>
+    <div class="timer-display" id="countdownDisplay"></div>
+</div>
+<script>
+const slider=document.getElementById('slider');let index=0;
+function showSlide(i){const total=slider.children.length;if(total===0)return;if(i>=total)index=0;else if(i<0)index=total-1;else index=i;slider.style.transform=`translateX(-${index*100}%)`;}
+function nextSlide(){showSlide(index+1);}
+function prevSlide(){showSlide(index-1);}
+showSlide(0);
+let autoSlide=setInterval(()=>nextSlide(),5000);
+slider.addEventListener('mouseenter',()=>clearInterval(autoSlide));
+slider.addEventListener('mouseleave',()=>autoSlide=setInterval(()=>nextSlide(),5000));
+
+let timerInterval;
+function setCallTimer(){
+    const timeInput=document.getElementById("callTime").value;
+    if(!timeInput){alert("Please select a time first.");return;}
+    const [h,m]=timeInput.split(":").map(Number);
+    const now=new Date();
+    const target=new Date();
+    target.setHours(h,m,0,0);
+    if(target<now)target.setDate(target.getDate()+1);
+    if(timerInterval)clearInterval(timerInterval);
+    timerInterval=setInterval(()=>{
+        const current=new Date();
+        const diff=target-current;
+        if(diff<=0){
+            clearInterval(timerInterval);
+            document.getElementById("countdownDisplay").innerText="Calling now...";
+            fetch("{{ url_for('call_all_reminders') }}")
+                .then(()=>{document.getElementById("countdownDisplay").innerText="All calls sent successfully!";})
+                .catch(()=>{document.getElementById("countdownDisplay").innerText="Error sending calls.";});
+        }else{
+            const hrs=Math.floor(diff/(1000*60*60));
+            const mins=Math.floor((diff%(1000*60*60))/(1000*60));
+            const secs=Math.floor((diff%(1000*60))/1000);
+            document.getElementById("countdownDisplay").innerText=`Next call in ${hrs}h ${mins}m ${secs}s`;
+        }
+    },1000);
+}
+</script>
+</body>
+</html>

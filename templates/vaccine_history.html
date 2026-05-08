@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Vaccine History</title>
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='images/hospital.png') }}">
+    <style>
+        body { 
+            font-family: Arial, sans-serif; 
+            margin: 40px; 
+            background: #f4f9f9; 
+        }
+        h2 { 
+            color: #0077b6; 
+            text-align: center; 
+            margin-bottom: 30px;
+        }
+        table { 
+            border-collapse: collapse; 
+            width: 100%; 
+            background: white; 
+            border-radius: 10px; 
+            overflow: hidden; 
+            box-shadow: 0 8px 20px rgba(0,119,182,0.1); 
+            transition: transform 0.3s;
+        }
+        table:hover {
+            transform: scale(1.005);
+        }
+        th, td { 
+            padding: 12px 15px; 
+            border-bottom: 1px solid #ddd; 
+            text-align: center; 
+            transition: background 0.3s, transform 0.3s;
+        }
+        th { 
+            background: #0077b6; 
+            color: white; 
+        }
+        tr:hover td { 
+            background-color: #e1f5fe; 
+            transform: translateX(3px);
+        }
+        .back-link, .delete-link {
+            display: inline-block;
+            margin-top: 20px;
+            font-weight: bold;
+            padding: 6px 12px;
+            border-radius: 6px;
+            transition: 0.3s;
+        }
+        .back-link {
+            color: #0077b6;
+        }
+        .back-link:hover { 
+            text-decoration: underline; 
+            background: #e0f7fa;
+        }
+        .delete-link {
+            color: white;
+            background: #e63946;
+            text-decoration: none;
+        }
+        .delete-link:hover {
+            background: #d62828;
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+    </style>
+</head>
+<body>
+    <h2>📜 Vaccine History</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Child Name</th>
+                <th>Vaccine Name</th>
+                <th>Date Given</th>
+                <th>Next Due Date</th>
+                <th>Purpose</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for record in records %}
+            <tr>
+                <td>{{ record['child_info'][0]['child_name'] if record['child_info'] else 'N/A' }}</td>
+                <td>{{ record['vaccine_name'] }}</td>
+                <td>{{ record['date_given'] }}</td>
+                <td>{{ record['next_due'] }}</td>
+                <td>{{ record['purpose'] }}</td>  
+                <td>
+                    <a href="{{ url_for('delete_vaccine', id=record['_id']) }}" class="delete-link">Delete</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    <a href="{{ url_for('dashboard') }}" class="back-link">← Back to Dashboard</a>
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>🏥 Hospital Dashboard</title>
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='images/h2.png') }}">
+    <style>
+        body { margin: 0; font-family: Arial, sans-serif; display: flex; background: #f4f9f9; }
+        .sidebar { width: 230px; background: #0077b6; color: white; height: 100vh; position: fixed; padding-top: 20px; }
+        .sidebar h2 { text-align: center; margin-bottom: 30px; }
+        .sidebar a { display: block; color: white; padding: 12px 20px; text-decoration: none; margin: 5px 0; transition: 0.3s; border-radius: 5px; }
+        .sidebar a:hover { background: #0096c7; }
+        .main-content { margin-left: 230px; padding: 20px; width: 100%; }
+        .navbar { background: #00b4d8; color: white; padding: 15px; display: flex; justify-content: space-between; align-items: center; border-radius: 5px; }
+        .navbar a { color: white; text-decoration: none; font-weight: bold; }
+        .welcome { margin-top: 30px; background: white; padding: 25px; border-radius: 10px; box-shadow: 0 6px 12px rgba(0,0,0,0.1); }
+        .features { display: flex; gap: 20px; margin-top: 25px; flex-wrap: wrap; }
+        .card { background: white; padding: 20px; border-radius: 10px; flex: 1 1 250px; box-shadow: 0 6px 12px rgba(0,0,0,0.1); text-align: center; transition: transform 0.3s, box-shadow 0.3s; cursor: pointer; }
+        .card:hover { transform: translateY(-5px) scale(1.03); box-shadow: 0 12px 25px rgba(0,0,0,0.2); }
+        .card h3 { color: #0077b6; }
+        .card a { text-decoration: none; color: #0077b6; font-weight: bold; transition: 0.3s; }
+        .card a:hover { color: #005f87; }
+    </style>
+</head>
+<body>
+    <div class="sidebar">
+        <h2>🏥 Hospital</h2>
+        <a href="{{ url_for('dashboard') }}">🏠 Dashboard</a>
+        <a href="{{ url_for('child_register') }}">👶 Child Register</a>
+        <a href="{{ url_for('child_records') }}">📋 Child Records</a>
+        <a href="{{ url_for('vaccine_info') }}">💉 Add Vaccine Info</a>
+        <a href="{{ url_for('vaccine_history') }}">📜 Vaccine History</a>
+        <a href="{{ url_for('reminders') }}">⏰ Reminders</a>
+        <a href="{{ url_for('logout') }}">🚪 Logout</a>
+    </div>
+
+    <div class="main-content">
+        <div class="navbar">
+            <h3>Welcome, {{ user }} 👋</h3>
+            <a href="{{ url_for('logout') }}">Logout</a>
+        </div>
+
+        <div class="welcome">
+            <h2>📊 Dashboard Overview</h2>
+            <p>Manage child data, vaccine records, and reminders seamlessly through the Hospital Vaccine Management System.</p>
+            
+            <div class="features">
+                <div class="card">
+                    <h3>👶 Register Child</h3>
+                    <p>Add a new child’s details into the hospital records.</p>
+                    <a href="{{ url_for('child_register') }}">Go ➜</a>
+                </div>
+                <div class="card">
+                    <h3>📋 View Records</h3>
+                    <p>Access and manage registered children data.</p>
+                    <a href="{{ url_for('child_records') }}">View ➜</a>
+                </div>
+                <div class="card">
+                    <h3>💉 Add Vaccine</h3>
+                    <p>Record vaccines administered to a child.</p>
+                    <a href="{{ url_for('vaccine_info') }}">Add ➜</a>
+                </div>
+                <div class="card">
+                    <h3>📜 Vaccine History</h3>
+                    <p>Track vaccination dates and upcoming schedules.</p>
+                    <a href="{{ url_for('vaccine_history') }}">View ➜</a>
+                </div>
+                <div class="card">
+                    <h3>⏰ Reminders</h3>
+                    <p>Check upcoming vaccine reminders for children.</p>
+                    <a href="{{ url_for('reminders') }}">View ➜</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
